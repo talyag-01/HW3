@@ -26,7 +26,7 @@ public class Polynomial {
 	 */
 	public Polynomial(double[] coefficients) {
 		int i = coefficients.length - 1;
-		while (coefficients[i] == 0 && i > 0) {
+		while (i >= 0 && coefficients[i] == 0 ) {
 			i--;
 		}
 		this.degree = i; 
