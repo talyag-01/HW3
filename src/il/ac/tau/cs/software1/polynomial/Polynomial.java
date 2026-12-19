@@ -26,7 +26,7 @@ public class Polynomial {
 	 */
 	public Polynomial(double[] coefficients) {
 		int i = coefficients.length - 1;
-		while (i >= 0 && coefficients[i] == 0 ) {
+		while (i > 0 && coefficients[i] == 0 ) {
 			i--;
 		}
 		this.degree = i; 
@@ -64,7 +64,26 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n > this.degree) {
+				if (c == 0) {
+					return;
+			}
+			double[] newCoefficients = new double[n + 1];
+			for (int i = 0; i <= this.degree; i++) {
+				newCoefficients[i] = this.coefficients[i];
+			}
+			newCoefficients[n] = c;
+			this.coefficients = newCoefficients;
+			this.degree = n;
+		}	
+		else {
+			this.coefficients[n] = c;
+			if (n == this.degree && c == 0) {
+				while (this.degree > 0 && this.coefficients[this.degree] == 0) {
+					this.degree--;
+				}
+			}
+		}
 	}
 
 	/*
