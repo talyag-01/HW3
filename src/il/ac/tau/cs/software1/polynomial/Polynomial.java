@@ -105,8 +105,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		if (a == 0) {
+			return new Polynomial();
+		}
+		double[] newCoefficients = new double[this.degree + 1];
+		for (int i = 0; i <= this.degree; i++) {
+			newCoefficients[i] = this.coefficients[i] * a;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
