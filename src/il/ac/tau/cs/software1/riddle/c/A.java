@@ -51,12 +51,12 @@ public class A {
 		return k;
 	}
 	
-	public static int getForth() {
+	public int getForth() {
 		System.out.println("007");
 		return getForth(0);
 	}
 	
-	public static int getForth(int i) {
+	public int getForth(int i) {
 		System.out.println("008");
 		return l+i;
 	}
